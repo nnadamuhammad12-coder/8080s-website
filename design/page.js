@@ -42,9 +42,9 @@ const groups=[
   sheet('villa-east','east-elevation','East Elevation'),sheet('villa-west','west-elevation','West Elevation'),
   sheet('villa-section-a','section-a-a','Section A–A'),sheet('villa-section-b','section-b-b','Section B–B'),sheet('villa-section-c','section-c-c','Section C–C')]},
  {id:'kinetic-structure',name:'Kinetic Structure',pieces:[
-  {id:'kinetic-assembly',video:'kinetic/assembly.mp4',w:1280,h:720,poster:'kinetic/assembly-poster.webp',alt:'The kinetic structure assembling, part by part, in Rhino',caption:['Kinetic Structure','Assembly','Rhino, 3D printed, motorised'],desc:'A moving facade after the Al Bahr Towers, built up part by part.'},
+  {id:'kinetic-assembly',video:'kinetic/assembly.mp4',w:1280,h:720,poster:'kinetic/assembly-poster.webp',alt:'The kinetic structure assembling, part by part, in Rhino',caption:['Kinetic Structure','Assembly','Rhino, 3D Printed, Motorised'],desc:'A moving facade after the Al Bahr Towers, built up part by part.'},
   {id:'kinetic-in-context',video:'kinetic/in-context.mp4',w:1920,h:1080,poster:'kinetic/in-context-poster.webp',alt:'The kinetic building on its street',caption:['Kinetic Structure','In Context','Road 90'],desc:'The building on its street, from the air and inside.'},
-  {id:'kinetic-moving',video:'kinetic/moving.mp4',w:1920,h:1080,poster:'kinetic/moving-poster.webp',alt:'The kinetic facade opening and closing',caption:['Kinetic Structure','Moving','9 × 18 m building'],desc:'The facade opening and closing.'}]}
+  {id:'kinetic-moving',video:'kinetic/moving.mp4',w:1920,h:1080,poster:'kinetic/moving-poster.webp',alt:'The kinetic facade opening and closing',caption:['Kinetic Structure','Moving','9 × 18 m Building'],desc:'The facade opening and closing.'}]}
 ];
 // A piece is a photo, a drawing sheet (opens full size), an mp4 film, or a streamed (HLS) film.
 const media=(p,gi,pi)=>{const lazy=gi||pi?'loading="lazy"':'';
