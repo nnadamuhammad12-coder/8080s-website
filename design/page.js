@@ -26,43 +26,69 @@ ceramics:svg('Diagram: the glazed vessel in elevation, with a callout into its w
   ln('M107.7 146v18',.8)+tx(18,144,'29.7% — below the national poverty line',8))
 };
 // ---- Content: groups of pieces. Add a piece to a group, or a new group (e.g. Digital art), and it slots in. ----
+const V='villa/',NM='Bayt al-<i class="nm" aria-hidden="true">xxxx</i>',PL='Villa, Cairo–Alexandria Desert Road';
+const sheet=(id,file,cap,desc='')=>({id,sheet:V+file+'.webp',w:3200,h:2263,alt:'Villa, '+cap,caption:[NM,cap,PL],desc});
+const board=(n,cap,desc='')=>({id:'villa-furniture-'+n,sheet:V+'boards-'+n+'.webp',w:3200,h:2262,alt:'Villa furniture board, '+cap,caption:[NM,cap,'Furniture and art'],desc});
 const groups=[
- {id:'shadow-model',name:'shadow model',pieces:[
-  {id:'shadow-1',photo:'sm-shadow-1.webp',w:590,h:476,alt:'Shadow model seen from above, dark planes and thread',caption:['shadow model', 'minimal support', 'Card planes, thread, light'],desc:'I chose this sketch model because I was drawn to how the model relied on very minimal structural support. The beams were few, but strategically placed. It made me question the need for excessive superstructures in architecture. Sometimes, efficiency and elegance come from restraint.'},
-  {id:'shadow-2',photo:'sm-shadow-2.webp',w:736,h:442,alt:'Silhouette of the shadow model roof with a figure',caption:['shadow model', 'the roof', 'Card planes, thread, light'],desc:'What stood out to me most was the roof. Its form broke away from conventional design. It wasn’t just about looking different; its shape and the way it operated challenged typical expectations. That obscure and almost sculptural presence gave the whole structure an identity.'},
-  {id:'shadow-3',photo:'sm-shadow-3.webp',w:550,h:458,alt:'The shadow model from above with a figure inside',caption:['shadow model', 'an experience', 'Card planes, thread, light'],desc:'This model felt like more than just a form. It shaped an experience. Between the lighting, the irregular roof, and the minimal structural system, it all came together to create a space that felt both intentional and experimental. That’s what made me want to take it further.'},
-  {id:'shadow-4',photo:'sm-shadow-4.webp',w:717,h:451,alt:'The shadow model lit from behind, grey light through the planes',caption:['shadow model', 'light', 'Card planes, thread, light'],desc:'While taking pictures of the model, I realised how dramatically shadows and direct light can shift the feeling of a space. It wasn’t something I planned for, but seeing how the light carved through the structure and created contrast made me start thinking about atmosphere as a design element in itself.'}]},
- {id:'folded-roof',name:'folded roof',pieces:[
-  {id:'folded-roof-1',photo:'sm-folded-roof-1.webp',w:1872,h:1114,alt:'A folded card roof raised on timber legs and thin copper rods, a scale figure beside it',caption:['folded roof', '', 'Folded card roof on timber and copper legs'],desc:'A first-year sketch model: a faceted, folded card roof held up on angled timber legs and thin copper rods.'}]},
- {id:'light-box',name:'light box',pieces:[
-  {id:'light-box-2',photo:'sm-lightbox-4.webp',w:1230,h:1332,alt:'The wire face of the box model',caption:['light box', 'the wire face', 'Timber frame, clear acrylic, foam, wire'],desc:'A first-year sketch model: a timber frame wrapped in clear acrylic, with a carved foam ceiling, circular openings and a bent wire screen on one face. Here, the front face: a single bent wire laid over a dark panel.'},
-  {id:'light-box-3',photo:'sm-lightbox-2.webp',w:1164,h:909,alt:'Inside the box model, a figure under the carved ceiling',caption:['light box', 'inside', 'Timber frame, clear acrylic, foam, wire'],desc:'Inside, under the carved foam ceiling.'},
-  {id:'light-box-4',photo:'sm-lightbox-3.webp',w:1588,h:2118,alt:'Close view through the acrylic of the box model',caption:['light box', 'close', 'Timber frame, clear acrylic, foam, wire'],desc:'Through the acrylic: the foam ceiling and the circular cut-outs.'},
-  {id:'light-box-1',photo:'sm-lightbox-1.webp',w:1874,h:1468,alt:'A small timber and acrylic box model casting a hard shadow, a scale figure inside',caption:['light box', '', 'Timber frame, clear acrylic, foam, wire'],desc:'The whole model, in hard light.'}]}
+ {id:'villa',name:NM,label:'Villa',pieces:[
+  {id:'villa-film',hls:V+'d5/index.m3u8',w:1920,h:1080,poster:V+'d5-poster.webp',alt:'Fly-through of the villa, rendered in D5',caption:[NM,'fly-through',PL],desc:'A courtyard villa on the Cairo–Alexandria Desert Road, drawn from Islamic and Ottoman houses. Rendered in D5.'},
+  {id:'villa-walkthrough',video:V+'walkthrough.mp4',w:1280,h:720,poster:V+'walkthrough-poster.webp',alt:'Walkthrough of the villa',caption:[NM,'walkthrough',PL],desc:'From the entrance, through the gallery, into the courtyard.'},
+  board(1,'key pieces','Minotti, Poliform, Promemoria, Fendi Casa, Ceccotti.'),board(2,'rugs and tables'),board(3,'vases, tapestries, art'),board(4,'sofas and lounge chairs'),
+  board(5,'beds, cabinets, dining'),board(6,'objects, tiles, textiles'),board(7,'sculpture and antiquities'),
+  sheet('villa-site','site-plan','site plan'),sheet('villa-basement','basement-plan','basement plan'),
+  sheet('villa-ground','ground-floor-plan','ground floor plan','Every room on the ground floor opens onto the central courtyard.'),
+  sheet('villa-first','first-floor-plan','first floor plan'),sheet('villa-roof','roof-plan','roof plan'),
+  sheet('villa-south','south-elevation','south elevation'),sheet('villa-north','north-elevation','north elevation'),
+  sheet('villa-east','east-elevation','east elevation'),sheet('villa-west','west-elevation','west elevation'),
+  sheet('villa-section-a','section-a-a','section A–A'),sheet('villa-section-b','section-b-b','section B–B'),sheet('villa-section-c','section-c-c','section C–C')]},
+ {id:'kinetic-structure',name:'kinetic structure',pieces:[
+  {id:'kinetic-assembly',video:'kinetic/assembly.mp4',w:744,h:698,poster:'kinetic/assembly-poster.webp',alt:'The kinetic structure assembling, layer by layer, in Rhino',caption:['kinetic structure','assembly','Rhino, 3D printed, motorised'],desc:'A moving facade after the Al Bahr Towers, built up part by part.'},
+  {id:'kinetic-closed',wide:1,photo:'kinetic/model-closed.webp',w:1280,h:720,alt:'The kinetic facade closed',caption:['kinetic structure','closed',''],desc:''},
+  {id:'kinetic-opening',wide:1,photo:'kinetic/model-opening.webp',w:1280,h:720,alt:'The kinetic facade opening',caption:['kinetic structure','opening',''],desc:''},
+  {id:'kinetic-open',wide:1,photo:'kinetic/model-open.webp',w:1280,h:720,alt:'The kinetic facade open',caption:['kinetic structure','open',''],desc:''},
+  {id:'kinetic-street',wide:1,photo:'kinetic/street.webp',w:1920,h:1080,alt:'The building on its street',caption:['kinetic structure','on the street',''],desc:''},
+  {id:'kinetic-facade',wide:1,photo:'kinetic/facade.webp',w:1920,h:1080,alt:'The moving facade up close',caption:['kinetic structure','the facade',''],desc:''},
+  {id:'kinetic-inside',wide:1,photo:'kinetic/inside.webp',w:1920,h:1080,alt:'Inside, behind the moving facade',caption:['kinetic structure','inside',''],desc:''}]}
 ];
+// A piece is a photo, a drawing sheet (opens full size), an mp4 film, or a streamed (HLS) film.
+const media=(p,gi,pi)=>{const lazy=gi||pi?'loading="lazy"':'';
+  if(p.video||p.hls)return `<figure class="photo wide"><video width="${p.w}" height="${p.h}" ${p.video?`src="${ART}${p.video}"`:`data-hls="${ART}${p.hls}"`} poster="${ART}${p.poster}" muted playsinline loop controls preload="none" aria-label="${p.alt}"></video></figure>`;
+  if(p.reel){const im=p.reel.map(s=>`<img src="${ART}${s}" alt="" draggable="false">`).join('');return `<figure class="photo wide"><div class="dreel" role="img" aria-label="${p.alt}"><div class="dreel-track">${im}${im}</div></div></figure>`;}
+  if(p.sheet)return `<figure class="photo wide"><a href="${ART}${p.sheet}" target="_blank" rel="noopener" aria-label="Open ${p.caption[1]} full size"><img src="${ART}${p.sheet}" alt="${p.alt}" width="${p.w}" height="${p.h}" ${lazy}></a></figure>`;
+  return `<figure class="photo${p.wide?' wide':''}"><img src="${ART}${p.photo}" alt="${p.alt}" width="${p.w}" height="${p.h}" ${lazy}></figure>`;};
+let hlsLib;
+function loadHls(){return hlsLib??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/vendor/hls.light.min.js';s.onload=()=>ok(window.Hls);s.onerror=no;document.head.appendChild(s);});}
+async function prepare(v){if(!v.dataset.hls||v.dataset.ready)return;v.dataset.ready='1';const u=v.dataset.hls;
+  if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=u;return;}
+  try{const Hls=await loadHls();if(Hls&&Hls.isSupported()){const h=new Hls({enableWorker:false});h.loadSource(u);h.attachMedia(v);}}catch{}}
+// Only the film in view plays; everything else is paused.
+function films(){stage.querySelectorAll('video').forEach(v=>{const a=v.closest('.piece'),on=+a.dataset.g===cur.g&&+a.dataset.p===cur.p;
+  if(on){prepare(v).then(()=>v.play().catch(()=>{}));}else if(!v.paused)v.pause();});}
 const label={plan:'plan',section:'section a—a',elevation:'elevation'};
 const fig=(p,k)=>`<figure><img src="${ART}sketch/${p.sketch}-${k}.png" alt="${label[k]} sketch" style="width:${p.sk[k]}px" loading="lazy"><figcaption>${label[k]}</figcaption></figure>`;
 const stage=document.getElementById('stage'),nav=document.getElementById('groups');
-stage.innerHTML=groups.map((g,gi)=>`<section class="group${g.pieces.length<2?' single':''}" id="${g.id}" data-g="${gi}" aria-label="${g.name}"><h2>${g.name}</h2>
-  <div class="track">${g.pieces.map((p,pi)=>`<article class="piece" id="${p.id}" data-g="${gi}" data-p="${pi}" aria-label="${p.caption[0]}">
+stage.innerHTML=groups.map((g,gi)=>`<section class="group${g.pieces.length<2?' single':''}" style="--half:${Math.max(26,g.pieces.length*7+14)}px" id="${g.id}" data-g="${gi}" aria-label="${g.label||g.name}"><h2>${g.name}</h2>
+  <div class="track">${g.pieces.map((p,pi)=>`<article class="piece" id="${p.id}" data-g="${gi}" data-p="${pi}" aria-label="${p.alt||''}">
     <div class="set"><div class="sk left">${p.sk?fig(p,'plan')+fig(p,'section'):''}</div>
-      <figure class="photo"><img src="${ART}${p.photo}" alt="${p.alt}" width="${p.w}" height="${p.h}" ${gi||pi?'loading="lazy"':''}></figure>
+      ${media(p,gi,pi)}
       <div class="sk right"></div></div>
     <div class="m"><div class="mnote">${NOTES[p.note]||''}</div><strong>${p.caption[0]}</strong>${p.desc}</div></article>`).join('')}</div>
   <button class="side prev" aria-label="Previous piece"><span class="i">‹</span><span class="t">back</span></button>
   <button class="side next" aria-label="Next piece"><span class="t">next</span><span class="i">›</span></button>
-  <div class="dots${g.pieces.length<2?' single':''}">${g.pieces.map((p,pi)=>`<button aria-label="Show ${p.caption[0]}" data-p="${pi}"></button>`).join('')}</div></section>`).join('');
+  <div class="dots${g.pieces.length<2?' single':''}">${g.pieces.map((p,pi)=>`<button aria-label="Show ${p.caption[1]||'piece'}" data-p="${pi}"></button>`).join('')}</div></section>`).join('');
 nav.innerHTML=groups.map(g=>`<a href="#${g.id}" data-id="${g.id}">${g.name}</a>`).join('');
+// Sliding model reel: a steady 55 px a second, paused on hover.
+stage.querySelectorAll('.dreel-track').forEach(tr=>{const sp=()=>{const w=tr.scrollWidth/2;if(w>0)tr.style.animationDuration=(w/55)+'s';};tr.querySelectorAll('img').forEach(i=>i.addEventListener('load',sp));sp();});
 let cur={g:-1,p:0},sound=false,audio;const along=groups.map(()=>0);
 function tick(f=460){if(!sound)return;try{audio??=new AudioContext();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;g.gain.setValueAtTime(.025,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.065);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.07);}catch{}}
 function show(gi,pi){if(cur.g===gi&&cur.p===pi)return;cur={g:gi,p:pi};along[gi]=pi;const g=groups[gi],p=g.pieces[pi];
   nav.querySelectorAll('a').forEach((a,k)=>a.setAttribute('aria-current',String(k===gi)));
-  const c=document.getElementById('caption');c.innerHTML='<strong></strong><span></span><br><span></span><br><i class="sig" role="img" aria-label="Muhammad Nada, signature"></i>';c.querySelector('strong').textContent=p.caption[0];c.querySelectorAll('span').forEach((s,k)=>s.textContent=p.caption[k+1]);
+  const c=document.getElementById('caption');c.innerHTML='<strong></strong><span></span><br><span></span><br><i class="sig" role="img" aria-label="Muhammad Nada, signature"></i>';c.querySelector('strong').innerHTML=p.caption[0];c.querySelectorAll('span').forEach((s,k)=>s.textContent=p.caption[k+1]);
   document.getElementById('desc').textContent=p.desc;document.getElementById('note').innerHTML=NOTES[p.note]||'';
   document.getElementById('counter').textContent=`${pi+1} / ${g.pieces.length}`;
   const sec=stage.querySelector(`.group[data-g="${gi}"]`);sec.querySelector('.prev').disabled=pi===0;sec.querySelector('.next').disabled=pi===g.pieces.length-1;
   sec.querySelectorAll('.dots button').forEach((b,k)=>b.setAttribute('aria-current',String(k===pi)));
-  history.replaceState(null,'','#'+p.id);tick(520);}
+  history.replaceState(null,'','#'+p.id);films();tick(520);}
 // Which group is in view (vertical), and which piece within it (horizontal).
 const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.55){const gi=+e.target.dataset.g;show(gi,along[gi]);}}),{root:stage,threshold:[.55]});
 stage.querySelectorAll('.group').forEach(s=>vio.observe(s));

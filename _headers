@@ -23,3 +23,9 @@ https://:project.pages.dev/*
 
 /assets/el-gouna/*.ts
   Content-Type: video/mp2t
+
+/assets/design/villa/d5/*.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+
+/assets/design/villa/d5/*.ts
+  Content-Type: video/mp2t
