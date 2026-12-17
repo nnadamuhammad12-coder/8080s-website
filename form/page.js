@@ -48,9 +48,9 @@ function loadHls(){return hlsLib??=new Promise((ok,no)=>{const s=document.create
 async function prepare(v){if(!v.dataset.hls||v.dataset.ready)return;v.dataset.ready='1';const u=v.dataset.hls;
   if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=u;return;}
   try{const Hls=await loadHls();if(Hls&&Hls.isSupported()){const h=new Hls({enableWorker:false});h.loadSource(u);h.attachMedia(v);}}catch{}}
-// Only the film in view plays; everything else is paused.
-function films(){stage.querySelectorAll('video').forEach(v=>{const a=v.closest('.piece'),on=+a.dataset.g===cur.g&&+a.dataset.p===cur.p;
-  if(on){prepare(v).then(()=>v.play().catch(()=>{}));}else if(!v.paused)v.pause();});}
+// Only a film that is actually on screen plays (desktop and phone); the rest pause.
+function films(){}
+const fio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&e.intersectionRatio>.5){prepare(v).then(()=>v.play().catch(()=>{}));}else if(!v.paused)v.pause();}),{threshold:[0,.5,.8]});
 const label={plan:'plan',section:'section a—a',elevation:'elevation'};
 const fig=(p,k)=>`<figure><img src="${ART}sketch/${p.sketch}-${k}.png" alt="${label[k]} sketch" style="width:${p.sk[k]}px" loading="lazy"><figcaption>${label[k]}</figcaption></figure>`;
 const stage=document.getElementById('stage'),nav=document.getElementById('groups');
@@ -63,6 +63,7 @@ stage.innerHTML=groups.map((g,gi)=>`<section class="group${g.pieces.length<2?' s
   <button class="side prev" aria-label="Previous piece"><span class="i">‹</span><span class="t">back</span></button>
   <button class="side next" aria-label="Next piece"><span class="t">next</span><span class="i">›</span></button>
   <div class="dots${g.pieces.length<2?' single':''}">${g.pieces.map((p,pi)=>`<button aria-label="Show ${p.caption[1]||'piece'}" data-p="${pi}"></button>`).join('')}</div></section>`).join('');
+stage.querySelectorAll('video').forEach(v=>fio.observe(v));
 nav.innerHTML=groups.map(g=>`<a href="#${g.id}" data-id="${g.id}">${g.name}</a>`).join('');
 // Sliding model reel: a steady 55 px a second, paused on hover.
 stage.querySelectorAll('.dreel-track').forEach(tr=>{const sp=()=>{const w=tr.scrollWidth/2;if(w>0)tr.style.animationDuration=(w/55)+'s';};tr.querySelectorAll('img').forEach(i=>i.addEventListener('load',sp));sp();});
