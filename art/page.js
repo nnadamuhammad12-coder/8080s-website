@@ -28,10 +28,10 @@ ceramics:svg('Diagram: the glazed vessel in elevation, with a callout into its w
 // ---- Content: groups of pieces. Add a piece to a group, or a new group (e.g. Digital art), and it slots in. ----
 const groups=[
  {id:'ceramics',name:'Ceramics',pieces:[
-  {id:'ceramics-pair',photo:'ceramics.webp',w:1157,h:1086,alt:'A blue glazed ceramic vessel beside a tall unglazed curving clay form',sketch:'ceramics',note:'ceramics',
+  {id:'ceramics-pair',photo:'ceramics.webp',w:1157,h:1086,alt:'A blue glazed ceramic vessel beside a tall unglazed curving clay form',
    caption:['Ceramics','Glazed Vessel and Raw Clay Form','Clay and Glaze'],
    desc:'Two forms about warped, organic shape, and about the people who live in the warp. The raw clay form leans and folds and never settles into a straight line; the glazed vessel is the same clay, smoothed over and finished. Side by side they ask who gets the finish and who is left raw: the underprivileged, living in the bent, unplanned spaces a city leaves behind.',
-   sk:{plan:200,section:140,elevation:250}},
+   },
   {id:'ceramics-offset-holder',photo:'ceramics-offset-holder.webp',w:991,h:1600,alt:'Offset Holder, ceramic',caption:['Ceramics','Offset Holder','Speckled Grey-Green Stoneware'],desc:'Two curved slab walls, offset around each other: a holder for brushes and pens.'},
   {id:'ceramics-folded-bowls',photo:'ceramics-folded-bowls.webp',w:1600,h:1079,alt:'Folded Bowls, ceramic',caption:['Ceramics','Folded Bowls','Matte Black Glaze, Raw Rim'],desc:'A pair of bowls whose rims curl in to hold chopsticks or a spoon.'},
   {id:'ceramics-leaf-vase',photo:'ceramics-leaf-vase.webp',w:1435,h:1600,alt:'Leaf Vase, ceramic',caption:['Ceramics','Leaf Vase','Sage Glaze, Crackle Inside, Bronze Edge'],desc:'A bud vase whose neck unfurls into a single leaf.'},
