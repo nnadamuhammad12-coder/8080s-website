@@ -27,16 +27,22 @@ ceramics:svg('Diagram: the glazed vessel in elevation, with a callout into its w
 };
 // ---- Content: groups of pieces. Add a piece to a group, or a new group (e.g. Digital art), and it slots in. ----
 const groups=[
- {id:'ceramics',name:'ceramics',pieces:[
+ {id:'ceramics',name:'Ceramics',pieces:[
   {id:'ceramics-pair',photo:'ceramics.webp',w:1157,h:1086,alt:'A blue glazed ceramic vessel beside a tall unglazed curving clay form',sketch:'ceramics',note:'ceramics',
-   caption:['ceramics','A glazed vessel and a raw clay form','Clay and glaze'],
+   caption:['Ceramics','Glazed Vessel and Raw Clay Form','Clay and Glaze'],
    desc:'Two forms about warped, organic shape, and about the people who live in the warp. The raw clay form leans and folds and never settles into a straight line; the glazed vessel is the same clay, smoothed over and finished. Side by side they ask who gets the finish and who is left raw: the underprivileged, living in the bent, unplanned spaces a city leaves behind.',
-   sk:{plan:200,section:140,elevation:250}}]}
+   sk:{plan:200,section:140,elevation:250}},
+  {id:'ceramics-offset-holder',photo:'ceramics-offset-holder.webp',w:991,h:1600,alt:'Offset Holder, ceramic',caption:['Ceramics','Offset Holder','Speckled Grey-Green Stoneware'],desc:'Two curved slab walls, offset around each other: a holder for brushes and pens.'},
+  {id:'ceramics-folded-bowls',photo:'ceramics-folded-bowls.webp',w:1600,h:1079,alt:'Folded Bowls, ceramic',caption:['Ceramics','Folded Bowls','Matte Black Glaze, Raw Rim'],desc:'A pair of bowls whose rims curl in to hold chopsticks or a spoon.'},
+  {id:'ceramics-leaf-vase',photo:'ceramics-leaf-vase.webp',w:1435,h:1600,alt:'Leaf Vase, ceramic',caption:['Ceramics','Leaf Vase','Sage Glaze, Crackle Inside, Bronze Edge'],desc:'A bud vase whose neck unfurls into a single leaf.'},
+  {id:'ceramics-amphora',photo:'ceramics-amphora.webp',w:1600,h:1417,alt:'Amphora, ceramic',caption:['Ceramics','Amphora','Black and Chalk-Blue Matte Glaze'],desc:'A round two-handled jar, dipped dark over pale blue.'},
+  {id:'ceramics-blue-bottles',photo:'ceramics-blue-bottles.webp',w:1600,h:1485,alt:'Blue Bottles, ceramic',caption:['Ceramics','Blue Bottles','Running Blue Glazes on Stoneware'],desc:'Three slab-built bottles with small square necks.'},
+  {id:'ceramics-tripod-dish',photo:'ceramics-tripod-dish.webp',w:1600,h:1057,alt:'Tripod Dish, ceramic',caption:['Ceramics','Tripod Dish','Speckled Green Stoneware'],desc:'A shallow dish on three slab feet, with a slot to rest incense.'}]}
 ];
 const label={plan:'plan',section:'section a—a',elevation:'elevation'};
 const fig=(p,k)=>`<figure><img src="${ART}sketch/${p.sketch}-${k}.png" alt="${label[k]} sketch" style="width:${p.sk[k]}px" loading="lazy"><figcaption>${label[k]}</figcaption></figure>`;
 const stage=document.getElementById('stage'),nav=document.getElementById('groups');
-stage.innerHTML=groups.map((g,gi)=>`<section class="group${g.pieces.length<2?' single':''}" id="${g.id}" data-g="${gi}" aria-label="${g.name}"><h2>${g.name}</h2>
+stage.innerHTML=groups.map((g,gi)=>`<section class="group${g.pieces.length<2?' single':''}" style="--half:${Math.max(26,g.pieces.length*7+14)}px" id="${g.id}" data-g="${gi}" aria-label="${g.name}"><h2>${g.name}</h2>
   <div class="track">${g.pieces.map((p,pi)=>`<article class="piece" id="${p.id}" data-g="${gi}" data-p="${pi}" aria-label="${p.caption[0]}">
     <div class="set"><div class="sk left">${p.sk?fig(p,'plan')+fig(p,'section'):''}</div>
       <figure class="photo"><img src="${ART}${p.photo}" alt="${p.alt}" width="${p.w}" height="${p.h}" ${gi||pi?'loading="lazy"':''}></figure>
