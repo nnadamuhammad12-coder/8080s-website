@@ -242,7 +242,7 @@ function animate(t){
 }
 requestAnimationFrame(animate);
 reduced.addEventListener('change',e=>{if(e.matches){auto=false;syncSpin();}});
-function clock(){const now=new Date();for(const [city,zone] of [['cairo','Africa/Cairo'],['london','Europe/London'],['boston','America/New_York']]){$(`#time-${city}`).textContent=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);}$('#year').textContent=now.getFullYear();}clock();setInterval(clock,1000);
+{const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();}
 try{const saved=localStorage.getItem('nada-theme');const theme=saved==='green'?'blue':saved;if(['light','blue','yellow','red'].includes(theme))setTheme(theme);}catch{}
 // Routes open after the first frame so cards can anchor to their labels.
 requestAnimationFrame(()=>requestAnimationFrame(()=>{
