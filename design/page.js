@@ -28,27 +28,23 @@ ceramics:svg('Diagram: the glazed vessel in elevation, with a callout into its w
 // ---- Content: groups of pieces. Add a piece to a group, or a new group (e.g. Digital art), and it slots in. ----
 const V='villa/',NM='Bayt al-<i class="nm" aria-hidden="true">xxxx</i>',PL='Villa, Cairo–Alexandria Desert Road';
 const sheet=(id,file,cap,desc='')=>({id,sheet:V+file+'.webp',w:3200,h:2263,alt:'Villa, '+cap,caption:[NM,cap,PL],desc});
-const board=(n,cap,desc='')=>({id:'villa-furniture-'+n,sheet:V+'boards-'+n+'.webp',w:3200,h:2262,alt:'Villa furniture board, '+cap,caption:[NM,cap,'Furniture and art'],desc});
+const board=(n,cap,desc='')=>({id:'villa-furniture-'+n,sheet:V+'boards-'+n+'.webp',w:3200,h:2262,alt:'Villa furniture board, '+cap,caption:[NM,cap,'Furniture & Art'],desc});
 const groups=[
  {id:'villa',name:NM,label:'Villa',pieces:[
-  {id:'villa-film',hls:V+'d5/index.m3u8',w:1920,h:1080,poster:V+'d5-poster.webp',alt:'Fly-through of the villa, rendered in D5',caption:[NM,'fly-through',PL],desc:'A courtyard villa on the Cairo–Alexandria Desert Road, drawn from Islamic and Ottoman houses. Rendered in D5.'},
-  {id:'villa-walkthrough',video:V+'walkthrough.mp4',w:1280,h:720,poster:V+'walkthrough-poster.webp',alt:'Walkthrough of the villa',caption:[NM,'walkthrough',PL],desc:'From the entrance, through the gallery, into the courtyard.'},
-  board(1,'key pieces','Minotti, Poliform, Promemoria, Fendi Casa, Ceccotti.'),board(2,'rugs and tables'),board(3,'vases, tapestries, art'),board(4,'sofas and lounge chairs'),
-  board(5,'beds, cabinets, dining'),board(6,'objects, tiles, textiles'),board(7,'sculpture and antiquities'),
-  sheet('villa-site','site-plan','site plan'),sheet('villa-basement','basement-plan','basement plan'),
-  sheet('villa-ground','ground-floor-plan','ground floor plan','Every room on the ground floor opens onto the central courtyard.'),
-  sheet('villa-first','first-floor-plan','first floor plan'),sheet('villa-roof','roof-plan','roof plan'),
-  sheet('villa-south','south-elevation','south elevation'),sheet('villa-north','north-elevation','north elevation'),
-  sheet('villa-east','east-elevation','east elevation'),sheet('villa-west','west-elevation','west elevation'),
-  sheet('villa-section-a','section-a-a','section A–A'),sheet('villa-section-b','section-b-b','section B–B'),sheet('villa-section-c','section-c-c','section C–C')]},
- {id:'kinetic-structure',name:'kinetic structure',pieces:[
-  {id:'kinetic-assembly',video:'kinetic/assembly.mp4',w:744,h:698,poster:'kinetic/assembly-poster.webp',alt:'The kinetic structure assembling, layer by layer, in Rhino',caption:['kinetic structure','assembly','Rhino, 3D printed, motorised'],desc:'A moving facade after the Al Bahr Towers, built up part by part.'},
-  {id:'kinetic-closed',wide:1,photo:'kinetic/model-closed.webp',w:1280,h:720,alt:'The kinetic facade closed',caption:['kinetic structure','closed',''],desc:''},
-  {id:'kinetic-opening',wide:1,photo:'kinetic/model-opening.webp',w:1280,h:720,alt:'The kinetic facade opening',caption:['kinetic structure','opening',''],desc:''},
-  {id:'kinetic-open',wide:1,photo:'kinetic/model-open.webp',w:1280,h:720,alt:'The kinetic facade open',caption:['kinetic structure','open',''],desc:''},
-  {id:'kinetic-street',wide:1,photo:'kinetic/street.webp',w:1920,h:1080,alt:'The building on its street',caption:['kinetic structure','on the street',''],desc:''},
-  {id:'kinetic-facade',wide:1,photo:'kinetic/facade.webp',w:1920,h:1080,alt:'The moving facade up close',caption:['kinetic structure','the facade',''],desc:''},
-  {id:'kinetic-inside',wide:1,photo:'kinetic/inside.webp',w:1920,h:1080,alt:'Inside, behind the moving facade',caption:['kinetic structure','inside',''],desc:''}]}
+  {id:'villa-film',hls:V+'d5/index.m3u8',w:1920,h:1080,poster:V+'d5-poster.webp',alt:'Fly-through of the villa, rendered in D5',caption:[NM,'Fly-Through',PL],desc:'A confidential courtyard villa designed for a client on the Cairo–Alexandria Desert Road, drawn from Islamic and Ottoman houses. Rendered in D5.'},
+  {id:'villa-walkthrough',video:V+'walkthrough.mp4',w:1280,h:720,poster:V+'walkthrough-poster.webp',alt:'Walkthrough of the villa',caption:[NM,'Walkthrough',PL],desc:'From the entrance, through the gallery, into the courtyard.'},
+  board(1,'Key Pieces','Minotti, Poliform, Promemoria, Fendi Casa, Ceccotti.'),board(2,'Rugs & Tables'),board(3,'Vases, Tapestries, Art'),board(4,'Sofas & Lounge Chairs'),
+  board(5,'Beds, Cabinets, Dining'),board(6,'Objects, Tiles, Textiles'),board(7,'Sculpture & Antiquities'),
+  sheet('villa-site','site-plan','Site Plan'),sheet('villa-basement','basement-plan','Basement Plan'),
+  sheet('villa-ground','ground-floor-plan','Ground Floor Plan','Every room on the ground floor opens onto the central courtyard.'),
+  sheet('villa-first','first-floor-plan','First Floor Plan'),sheet('villa-roof','roof-plan','Roof Plan'),
+  sheet('villa-south','south-elevation','South Elevation'),sheet('villa-north','north-elevation','North Elevation'),
+  sheet('villa-east','east-elevation','East Elevation'),sheet('villa-west','west-elevation','West Elevation'),
+  sheet('villa-section-a','section-a-a','Section A–A'),sheet('villa-section-b','section-b-b','Section B–B'),sheet('villa-section-c','section-c-c','Section C–C')]},
+ {id:'kinetic-structure',name:'Kinetic Structure',pieces:[
+  {id:'kinetic-assembly',video:'kinetic/assembly.mp4',w:1280,h:720,poster:'kinetic/assembly-poster.webp',alt:'The kinetic structure assembling, part by part, in Rhino',caption:['Kinetic Structure','Assembly','Rhino, 3D printed, motorised'],desc:'A moving facade after the Al Bahr Towers, built up part by part.'},
+  {id:'kinetic-in-context',video:'kinetic/in-context.mp4',w:1920,h:1080,poster:'kinetic/in-context-poster.webp',alt:'The kinetic building on its street',caption:['Kinetic Structure','In Context','Road 90'],desc:'The building on its street, from the air and inside.'},
+  {id:'kinetic-moving',video:'kinetic/moving.mp4',w:1920,h:1080,poster:'kinetic/moving-poster.webp',alt:'The kinetic facade opening and closing',caption:['Kinetic Structure','Moving','9 × 18 m building'],desc:'The facade opening and closing.'}]}
 ];
 // A piece is a photo, a drawing sheet (opens full size), an mp4 film, or a streamed (HLS) film.
 const media=(p,gi,pi)=>{const lazy=gi||pi?'loading="lazy"':'';
