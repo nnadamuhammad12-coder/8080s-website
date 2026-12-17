@@ -1,12 +1,12 @@
 try{const t=localStorage.getItem('nada-theme');if(['blue','yellow','red'].includes(t))document.body.dataset.theme=t;}catch{}
 // add new sketches here: [file, native width, native height]; tall construction details go in DET and get their own lower lane
 const SK=[['sketch-1.png',1414,1086],['sketch-2.png',1488,1086],['sketch-3.png',1878,814],['sketch-4.png',1370,774],['sketch-5.png',1554,407],['sketch-6.png',1569,374],['sketch-7.png',1387,393],['sketch-8.png',1362,596],['sketch-9.png',1481,330],['sketch-10.png',1565,714],['sketch-11.png',1563,576]];
-const DET=[['sketch-12.png',1498,2490]];
+const DET=[['sketch-12.png',1498,2490],['sketch-13.png',1386,1244],['sketch-14.png',1321,1559],['sketch-15.png',1386,1535],['sketch-16.png',1371,1616],['sketch-17.png',940,1893],['sketch-18.png',1386,1629],['sketch-19.png',1386,1234],['sketch-20.png',1147,1831],['sketch-21.png',1377,1512]];
 const field=document.getElementById('drift');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const items=[...SK.map(s=>[...s,0]),...DET.map(s=>[...s,1])].map(([f,nw,nh,det],i)=>{
   const fig=document.createElement('figure');fig.className='sk';
-  const img=new Image();img.src='/assets/notes/'+f;img.alt=det?'Construction detail sketch, roof to floor':'Conceptual sketch '+(i+1);img.draggable=false;img.decoding='async';
+  const img=new Image();img.src='/assets/notes/'+f;img.alt=det?'Construction detail sketch '+(i-SK.length+1):'Conceptual sketch '+(i+1);img.draggable=false;img.decoding='async';
   fig.appendChild(img);field.appendChild(fig);
   return {fig,ar:nw/nh,nh,det};
 });
